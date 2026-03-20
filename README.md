@@ -57,11 +57,20 @@ wstool merge -t . amoeba_pkg/amoeba_dep.rosinstall
 wstool update -t .
 ```
 
+Then pin the `gazebo_model` submodule commit explicitly:
+
+```bash
+cd MPC_tilt_mt
+git submodule update --init aerial_robot_simulation/gazebo_model/model
+git -C aerial_robot_simulation/gazebo_model/model checkout 19bb718
+cd ..
+```
+
 What this does:
 - pulls `MPC_tilt_mt` at commit `5e0886833abf8ea4f96c1bbdde1b87f60fa7a6dd`
-- pulls `aerial_robot_simulation/gazebo_model/model` at commit `19bb718`
+- pins `aerial_robot_simulation/gazebo_model/model` to commit `19bb718`
 
-This avoids submodule ambiguity by pinning both repositories explicitly.
+This avoids submodule ambiguity while staying compatible with `wstool` path constraints.
 
 #### B. Place this repository as `amoeba_pkg`
 
