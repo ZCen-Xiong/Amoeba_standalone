@@ -1,0 +1,12 @@
+# Core MPC tilt workspace pinned to the known-stable commit
+- git:
+    local-name: MPC_tilt_mt
+    uri: https://github.com/Li-Jinjie/jsk_aerial_robot_dev.git
+    version: 5e0886833abf8ea4f96c1bbdde1b87f60fa7a6dd
+
+# Submodule replacement for aerial_robot_simulation/gazebo_model/model
+# Pinned to a known-stable commit to avoid submodule update ambiguity.
+- git:
+    local-name: MPC_tilt_mt/aerial_robot_simulation/gazebo_model/model
+    uri: https://github.com/ut-dragon-lab/gazebo_model.git
+    version: 19bb718
