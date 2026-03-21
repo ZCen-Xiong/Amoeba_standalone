@@ -46,8 +46,15 @@ Create workspace folders:
 mkdir -p ~/[path_to_ws]/src
 cd ~/[path_to_ws]/src
 ```
+#### A. Place this repository as `amoeba_pkg`
 
-#### A. Pull `MPC_tilt_mt` dependencies by rosinstall (pinned)
+Still in `src`:
+
+```bash
+git clone https://github.com/ZCen-Xiong/amoeba_standalone amoeba_pkg
+```
+
+#### B. Pull `MPC_tilt_mt` dependencies by rosinstall (pinned)
 
 From inside `src`, create and update with the rosinstall file from this repository:
 
@@ -71,14 +78,6 @@ What this does:
 - pins `aerial_robot_simulation/gazebo_model/model` to commit `19bb718`
 
 This avoids submodule ambiguity while staying compatible with `wstool` path constraints.
-
-#### B. Place this repository as `amoeba_pkg`
-
-Still in `src`:
-
-```bash
-git clone <your_amoeba_standalone_repo_url> amoeba_pkg
-```
 
 At this point your `src` should contain both `amoeba_pkg` and `MPC_tilt_mt`.
 
@@ -110,6 +109,7 @@ rosdep install -y -r --from-paths src --ignore-src --rosdistro noetic
 
 Run configure script and source ROS-O:
 
+If you already have installed ROS-O, skip this to `ros dependencies`: 
 ```bash
 ./src/MPC_tilt_mt/configure.sh
 source /opt/ros/one/setup.bash
@@ -122,7 +122,7 @@ sudo rosdep init
 rosdep update
 ```
 
-Then install ROS dependencies:
+Then install `ros dependencies`:
 
 ```bash
 cd ~/[path_to_ws]
@@ -146,6 +146,23 @@ pip install -r src/MPC_tilt_mt/aerial_robot_control/scripts/requirementsVIM4.txt
 For first run, uncomment model entries in:
 
 `src/MPC_tilt_mt/aerial_robot_control/scripts/nmpc/gen_nmpc_code_all.sh`
+or the first run, **uncomment** these code in `MPC_tilt_mt/aerial_robot_control/scripts/nmpc/gen_nmpc_code_all.sh`
+```bash
+MODELS=(
+    NMPCFixQdAngvelOut
+    NMPCFixQdThrustOut
+    NMPCTiltQdNoServo
+    NMPCTiltQdServo
+    NMPCTiltQdServoDist
+    NMPCTiltQdServoImpedance
+    NMPCTiltQdServoThrustDist
+    NMPCTiltQdServoThrustImpedance
+    NMPCTiltTriServo
+    NMPCTiltBiServo
+    NMPCTiltBi2OrdServo
+    MHEWrenchEstAccMom
+)
+```
 
 ### 4. Build
 
